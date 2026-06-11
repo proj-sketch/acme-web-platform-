@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Search Users</h2>
+    
+    <form method="get" action="/users/search" class="search-form">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search by username..." class="search-input">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if error %}
+    <div class="error-msg" style="margin-top: 20px;">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if users %}
+    <div class="results" style="margin-top: 20px;">
+        <h3>Results</h3>
+        <ul class="user-list">
+            {% for user in users %}
+            <li>
+                <strong>{{ user.username }}</strong>
+                {% if user.is_admin %}
+                <span class="badge">Admin</span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% elif q and not error %}
+    <p style="margin-top: 20px;">No users found.</p>
+    {% endif %}
+</div>
+{% endblock %}

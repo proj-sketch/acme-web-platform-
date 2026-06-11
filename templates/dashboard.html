@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Admin Dashboard</h2>
+    <div class="dashboard-stats">
+        <div class="stat-box">
+            <h3>Total Users</h3>
+            <p class="stat-number">{{ user_count }}</p>
+        </div>
+        <div class="stat-box">
+            <h3>Total Comments</h3>
+            <p class="stat-number">{{ comment_count }}</p>
+        </div>
+    </div>
+    
+    <div class="admin-controls">
+        <h3>System Status</h3>
+        <p>All systems operational. (This is a mock dashboard, but it shouldn't be visible without authz!)</p>
+    </div>
+</div>
+{% endblock %}

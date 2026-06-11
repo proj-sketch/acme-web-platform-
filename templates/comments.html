@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Community Comments</h2>
+    
+    <div class="comments-section">
+        {% for comment in comments %}
+        <div class="comment">
+            <strong>{{ comment.username }}</strong>
+            <!-- VULNERABILITY_ID: XSS_001 -->
+            <!-- Using the safe filter prevents Jinja from escaping HTML, enabling XSS -->
+            <p>{{ comment.content | safe }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="form-container">
+        <h3>Add a Comment</h3>
+        <form method="post" action="/comments">
+            <div class="form-group">
+                <label for="content">Message:</label>
+                <textarea id="content" name="content" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Comment</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

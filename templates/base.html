@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme Web Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Acme Web Platform</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/comments">Comments</a>
+            <a href="/users/search">Search Users</a>
+            {% if request.cookies.get('session_user') %}
+                <a href="/dashboard">Admin Dashboard</a>
+                <a href="/logout">Logout ({{ request.cookies.get('session_user') }})</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

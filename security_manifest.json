@@ -1,0 +1,35 @@
+{
+    "repository_name": "Acme Web Platform",
+    "expected_findings": [
+        {
+            "id": "SQLI_001",
+            "type": "SQL Injection",
+            "severity": "Critical",
+            "file": "auth/login.py"
+        },
+        {
+            "id": "XSS_001",
+            "type": "Cross Site Scripting",
+            "severity": "High",
+            "file": "comments/comments.py"
+        },
+        {
+            "id": "SECRET_001",
+            "type": "Hardcoded Secret",
+            "severity": "High",
+            "file": "config/settings.py"
+        },
+        {
+            "id": "AUTH_001",
+            "type": "Weak Authentication",
+            "severity": "Medium",
+            "file": "auth/login.py"
+        },
+        {
+            "id": "ACCESS_001",
+            "type": "Missing Authorization",
+            "severity": "Critical",
+            "file": "admin/dashboard.py"
+        }
+    ]
+}
